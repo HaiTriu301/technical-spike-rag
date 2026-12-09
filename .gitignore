@@ -1,1 +1,12 @@
+# Môi trường ảo và file tạm của Python
+.venv/
+__pycache__/
+*.pyc
 
+# Dữ liệu lớn: mỗi người tự tải và tự build, không đưa lên Git
+data/raw/
+data/*.jsonl
+data/*.index
+
+# Kết quả chạy thử
+results/

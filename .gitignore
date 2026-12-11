@@ -6,7 +6,7 @@ __pycache__/
 # Dữ liệu lớn: mỗi người tự tải và tự build, không đưa lên Git
 data/raw/
 data/*.jsonl
-data/*.index
+# Chỉ mục FAISS và BM25 (hàng chục đến hàng trăm MB): chia sẻ qua Google Drive nếu cần
+data/index/
 
-# Kết quả chạy thử
-results/
+# results/ KHÔNG bị chặn: kết quả thí nghiệm nhỏ, cần chia sẻ để hai người cùng phân tích

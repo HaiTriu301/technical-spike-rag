@@ -1,0 +1,45 @@
+{
+  "name": "p1_retrieval_bge-m3_c48",
+  "config": {
+    "index": "bge-m3_c48",
+    "n_chunks": 25840
+  },
+  "summary": {
+    "squad": {
+      "n": 200,
+      "recall@1": 0.87,
+      "recall@3": 0.925,
+      "recall@5": 0.96,
+      "recall@10": 0.985,
+      "mrr": 0.9128,
+      "latency_s": 0.0465
+    },
+    "all": {
+      "n": 600,
+      "recall@1": 0.5456,
+      "recall@3": 0.7162,
+      "recall@5": 0.779,
+      "recall@10": 0.8346,
+      "mrr": 0.9035,
+      "latency_s": 0.0423
+    },
+    "hotpotqa": {
+      "n": 200,
+      "recall@1": 0.465,
+      "recall@3": 0.755,
+      "recall@5": 0.83,
+      "recall@10": 0.885,
+      "mrr": 0.9581,
+      "latency_s": 0.0413
+    },
+    "musique": {
+      "n": 200,
+      "recall@1": 0.3017,
+      "recall@3": 0.4688,
+      "recall@5": 0.5471,
+      "recall@10": 0.6338,
+      "mrr": 0.8397,
+      "latency_s": 0.0392
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "p1_retrieval_bge-m3_c96",
+  "config": {
+    "index": "bge-m3_c96",
+    "n_chunks": 14379
+  },
+  "summary": {
+    "squad": {
+      "n": 200,
+      "recall@1": 0.84,
+      "recall@3": 0.92,
+      "recall@5": 0.95,
+      "recall@10": 0.965,
+      "mrr": 0.8878,
+      "latency_s": 0.0281
+    },
+    "all": {
+      "n": 600,
+      "recall@1": 0.5357,
+      "recall@3": 0.7269,
+      "recall@5": 0.7831,
+      "recall@10": 0.8339,
+      "mrr": 0.8916,
+      "latency_s": 0.0262
+    },
+    "hotpotqa": {
+      "n": 200,
+      "recall@1": 0.465,
+      "recall@3": 0.785,
+      "recall@5": 0.8475,
+      "recall@10": 0.8975,
+      "mrr": 0.9577,
+      "latency_s": 0.0246
+    },
+    "musique": {
+      "n": 200,
+      "recall@1": 0.3021,
+      "recall@3": 0.4758,
+      "recall@5": 0.5517,
+      "recall@10": 0.6392,
+      "mrr": 0.8293,
+      "latency_s": 0.0261
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "p1_rag_dense-bge-m3_cfull_k5_dev",
+  "config": {
+    "mode": "rag",
+    "subset": "dev",
+    "retriever": "dense:bge-m3_cfull",
+    "k": 5,
+    "llm": "qwen2.5-7b-8k"
+  },
+  "summary": {
+    "squad": {
+      "n": 50,
+      "em": 0.74,
+      "f1": 0.807,
+      "recall": 0.92,
+      "tokens": 979.96,
+      "latency_s": 3.6132
+    },
+    "all": {
+      "n": 150,
+      "em": 0.42,
+      "f1": 0.5014,
+      "recall": 0.7917,
+      "tokens": 887.32,
+      "latency_s": 2.9693
+    },
+    "hotpotqa": {
+      "n": 50,
+      "em": 0.4,
+      "f1": 0.4945,
+      "recall": 0.85,
+      "tokens": 833.12,
+      "latency_s": 2.5692
+    },
+    "musique": {
+      "n": 50,
+      "em": 0.12,
+      "f1": 0.2028,
+      "recall": 0.605,
+      "tokens": 848.88,
+      "latency_s": 2.7256
+    }
+  }
+}

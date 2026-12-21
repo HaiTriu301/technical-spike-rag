@@ -12,7 +12,7 @@
       "recall@5": 0.94,
       "recall@10": 0.98,
       "mrr": 0.8677,
-      "latency_s": 0.0365
+      "latency_s": 0.0379
     },
     "all": {
       "n": 600,
@@ -21,7 +21,7 @@
       "recall@5": 0.7686,
       "recall@10": 0.84,
       "mrr": 0.8718,
-      "latency_s": 0.056
+      "latency_s": 0.0526
     },
     "hotpotqa": {
       "n": 200,
@@ -30,7 +30,7 @@
       "recall@5": 0.835,
       "recall@10": 0.9175,
       "mrr": 0.9322,
-      "latency_s": 0.0562
+      "latency_s": 0.0539
     },
     "musique": {
       "n": 200,
@@ -39,7 +39,7 @@
       "recall@5": 0.5308,
       "recall@10": 0.6225,
       "mrr": 0.8156,
-      "latency_s": 0.0752
+      "latency_s": 0.066
     }
   }
 }

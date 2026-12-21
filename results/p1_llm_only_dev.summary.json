@@ -1,0 +1,44 @@
+{
+  "name": "p1_llm_only_dev",
+  "config": {
+    "mode": "llm_only",
+    "subset": "dev",
+    "retriever": null,
+    "k": 5,
+    "llm": "qwen2.5-7b-8k"
+  },
+  "summary": {
+    "squad": {
+      "n": 50,
+      "em": 0.16,
+      "f1": 0.3222,
+      "recall": null,
+      "tokens": 55.02,
+      "latency_s": 0.6268
+    },
+    "all": {
+      "n": 150,
+      "em": 0.1067,
+      "f1": 0.2392,
+      "recall": null,
+      "tokens": 61.2467,
+      "latency_s": 0.4856
+    },
+    "hotpotqa": {
+      "n": 50,
+      "em": 0.16,
+      "f1": 0.2594,
+      "recall": null,
+      "tokens": 64.04,
+      "latency_s": 0.4462
+    },
+    "musique": {
+      "n": 50,
+      "em": 0.0,
+      "f1": 0.1361,
+      "recall": null,
+      "tokens": 64.68,
+      "latency_s": 0.3839
+    }
+  }
+}

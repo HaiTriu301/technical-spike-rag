@@ -1,0 +1,45 @@
+{
+  "name": "p2_retrieval_rerank-50-hybrid-bge-m3_cfull",
+  "config": {
+    "retriever": "rerank:50:hybrid:bge-m3_cfull",
+    "subset": "all"
+  },
+  "summary": {
+    "squad": {
+      "n": 200,
+      "recall@1": 0.96,
+      "recall@3": 0.985,
+      "recall@5": 0.99,
+      "recall@10": 0.995,
+      "mrr": 0.9738,
+      "latency_s": 1.7715
+    },
+    "all": {
+      "n": 600,
+      "recall@1": 0.5956,
+      "recall@3": 0.8233,
+      "recall@5": 0.859,
+      "recall@10": 0.8901,
+      "mrr": 0.9564,
+      "latency_s": 1.7619
+    },
+    "hotpotqa": {
+      "n": 200,
+      "recall@1": 0.49,
+      "recall@3": 0.9,
+      "recall@5": 0.935,
+      "recall@10": 0.9625,
+      "mrr": 0.9875,
+      "latency_s": 1.7537
+    },
+    "musique": {
+      "n": 200,
+      "recall@1": 0.3367,
+      "recall@3": 0.585,
+      "recall@5": 0.6521,
+      "recall@10": 0.7129,
+      "mrr": 0.908,
+      "latency_s": 1.7605
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "p1_e1_4_oracle",
+  "config": {
+    "mode": "oracle",
+    "subset": "all",
+    "retriever": null,
+    "k": 5,
+    "llm": "qwen2.5-7b-8k"
+  },
+  "summary": {
+    "squad": {
+      "n": 200,
+      "em": 0.76,
+      "f1": 0.8677,
+      "recall": 1.0,
+      "tokens": 255.685,
+      "latency_s": 0.4962
+    },
+    "all": {
+      "n": 600,
+      "em": 0.5667,
+      "f1": 0.6729,
+      "recall": 1.0,
+      "tokens": 345.3983,
+      "latency_s": 0.5304
+    },
+    "hotpotqa": {
+      "n": 200,
+      "em": 0.53,
+      "f1": 0.6557,
+      "recall": 1.0,
+      "tokens": 318.13,
+      "latency_s": 0.5015
+    },
+    "musique": {
+      "n": 200,
+      "em": 0.41,
+      "f1": 0.4952,
+      "recall": 1.0,
+      "tokens": 462.38,
+      "latency_s": 0.5934
+    }
+  }
+}

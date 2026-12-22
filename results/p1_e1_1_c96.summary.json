@@ -1,0 +1,44 @@
+{
+  "name": "p1_e1_1_c96",
+  "config": {
+    "mode": "rag",
+    "subset": "dev",
+    "retriever": "dense:bge-m3_c96",
+    "k": 5,
+    "llm": "qwen2.5-7b-8k"
+  },
+  "summary": {
+    "squad": {
+      "n": 50,
+      "em": 0.78,
+      "f1": 0.8638,
+      "recall": 0.96,
+      "tokens": 682.5,
+      "latency_s": 3.7357
+    },
+    "all": {
+      "n": 150,
+      "em": 0.4267,
+      "f1": 0.5199,
+      "recall": 0.7922,
+      "tokens": 673.8533,
+      "latency_s": 3.6201
+    },
+    "hotpotqa": {
+      "n": 50,
+      "em": 0.4,
+      "f1": 0.5218,
+      "recall": 0.83,
+      "tokens": 664.66,
+      "latency_s": 3.3636
+    },
+    "musique": {
+      "n": 50,
+      "em": 0.1,
+      "f1": 0.1741,
+      "recall": 0.5867,
+      "tokens": 674.4,
+      "latency_s": 3.7609
+    }
+  }
+}

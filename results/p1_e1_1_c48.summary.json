@@ -1,0 +1,44 @@
+{
+  "name": "p1_e1_1_c48",
+  "config": {
+    "mode": "rag",
+    "subset": "dev",
+    "retriever": "dense:bge-m3_c48",
+    "k": 5,
+    "llm": "qwen2.5-7b-8k"
+  },
+  "summary": {
+    "squad": {
+      "n": 50,
+      "em": 0.74,
+      "f1": 0.8026,
+      "recall": 0.96,
+      "tokens": 423.72,
+      "latency_s": 3.5448
+    },
+    "all": {
+      "n": 150,
+      "em": 0.38,
+      "f1": 0.4555,
+      "recall": 0.7772,
+      "tokens": 441.3933,
+      "latency_s": 2.8134
+    },
+    "hotpotqa": {
+      "n": 50,
+      "em": 0.28,
+      "f1": 0.3613,
+      "recall": 0.81,
+      "tokens": 456.8,
+      "latency_s": 2.4709
+    },
+    "musique": {
+      "n": 50,
+      "em": 0.12,
+      "f1": 0.2028,
+      "recall": 0.5617,
+      "tokens": 443.66,
+      "latency_s": 2.4245
+    }
+  }
+}

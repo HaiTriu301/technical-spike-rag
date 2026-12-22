@@ -1,0 +1,44 @@
+{
+  "name": "p1_e1_4_llm_only",
+  "config": {
+    "mode": "llm_only",
+    "subset": "all",
+    "retriever": null,
+    "k": 5,
+    "llm": "qwen2.5-7b-8k"
+  },
+  "summary": {
+    "squad": {
+      "n": 200,
+      "em": 0.135,
+      "f1": 0.2654,
+      "recall": null,
+      "tokens": 55.54,
+      "latency_s": 0.4424
+    },
+    "all": {
+      "n": 600,
+      "em": 0.1117,
+      "f1": 0.2142,
+      "recall": null,
+      "tokens": 61.505,
+      "latency_s": 0.4212
+    },
+    "hotpotqa": {
+      "n": 200,
+      "em": 0.17,
+      "f1": 0.2658,
+      "recall": null,
+      "tokens": 63.965,
+      "latency_s": 0.411
+    },
+    "musique": {
+      "n": 200,
+      "em": 0.03,
+      "f1": 0.1116,
+      "recall": null,
+      "tokens": 65.01,
+      "latency_s": 0.4101
+    }
+  }
+}

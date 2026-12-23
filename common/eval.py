@@ -1,66 +1,54 @@
-# common/eval.py
-import re
-import string
-from collections import Counter
-from statistics import mean
+"""Chấm điểm bằng LLM (LLM-as-judge) và kiểm tra faithfulness. Dùng chung từ Project 3 trở đi.
+
+- llm_judge   : câu trả lời có ĐÚNG không (so với đáp án chuẩn), chấp nhận cách diễn đạt khác
+- faithfulness: câu trả lời có được tài liệu đã truy xuất CHỨNG MINH không (không cần đáp án chuẩn)
+"""
+from common.llm import LLMClient
+from common.prompts import format_documents
+from common.rag import is_unknown
+from config import JUDGE_MODEL
+
+JUDGE_PROMPT = """You are grading the answer of a question answering system.
+
+Question: {question}
+Gold answers: {gold}
+Predicted answer: {prediction}
+
+The prediction is correct if it has the same meaning as any gold answer, even if worded differently.
+It is incorrect if it is wrong, refers to a different entity, or says the answer is unknown.
+Reply with exactly one word: correct or incorrect."""
+
+FAITH_PROMPT = """Documents:
+{documents}
+
+Answer: {prediction}
+
+Is the answer supported by the documents above? Reply with exactly one word: yes or no."""
+
+_JUDGE = None
 
 
-def normalize(text: str) -> str:
-    """Chuẩn hóa cho bộ câu hỏi tiếng Anh của thí nghiệm."""
-    text = text.lower().translate(str.maketrans("", "", string.punctuation))
-    text = re.sub(r"\b(a|an|the)\b", " ", text)
-    return " ".join(text.split())
+def get_judge() -> LLMClient:
+    """LLM dùng để chấm, chỉ cần trả lời 1 từ nên max_tokens nhỏ."""
+    global _JUDGE
+    if _JUDGE is None:
+        _JUDGE = LLMClient(model=JUDGE_MODEL, max_tokens=5)
+    return _JUDGE
 
 
-def answer_scores(prediction: str, answers: list[str]) -> tuple[int, float]:
-    """Trả về EM và F1 tốt nhất trên các đáp án chuẩn của một câu."""
-    if not answers:
-        raise ValueError("Câu hỏi thiếu đáp án chuẩn")
-
-    predicted = normalize(prediction)
-    pred_words = predicted.split()
-    pred_counts = Counter(pred_words)
-    best_em, best_f1 = 0, 0.0
-
-    for answer in answers:
-        gold = normalize(answer)
-        gold_words = gold.split()
-        best_em = max(best_em, int(predicted == gold))
-
-        overlap = sum((pred_counts & Counter(gold_words)).values())
-        if overlap:
-            f1 = 2 * overlap / (len(pred_words) + len(gold_words))
-            best_f1 = max(best_f1, f1)
-
-    return best_em, best_f1
+def llm_judge(question: str, answers: list[str], prediction: str, judge: LLMClient | None = None) -> bool:
+    if is_unknown(prediction):
+        return False
+    judge = judge or get_judge()
+    r = judge.chat(JUDGE_PROMPT.format(question=question, gold=" | ".join(answers), prediction=prediction))
+    text = r.text.lower()
+    return "incorrect" not in text and "correct" in text
 
 
-def recall_at_k(ranked_ids: list[str], gold_ids: list[str], k: int) -> float:
-    if k < 1:
-        raise ValueError("k phải từ 1 trở lên")
-    gold = set(gold_ids)
-    if not gold:
-        raise ValueError("Câu hỏi thiếu gold_passage_ids")
-
-    found = gold.intersection(ranked_ids[:k])
-    return len(found) / len(gold)
-
-
-def reciprocal_rank(ranked_ids: list[str], gold_ids: list[str]) -> float:
-    gold = set(gold_ids)
-    if not gold:
-        raise ValueError("Câu hỏi thiếu gold_passage_ids")
-
-    for rank, passage_id in enumerate(ranked_ids, start=1):
-        if passage_id in gold:
-            return 1.0 / rank
-    return 0.0
-
-
-def mrr(rankings: list[list[str]], gold_lists: list[list[str]]) -> float:
-    if not rankings or len(rankings) != len(gold_lists):
-        raise ValueError("Cần một danh sách ID chuẩn cho mỗi câu truy xuất")
-    return mean(
-        reciprocal_rank(ranked, gold)
-        for ranked, gold in zip(rankings, gold_lists)
-    )
+def faithfulness(prediction: str, passages: list[dict], judge: LLMClient | None = None) -> bool | None:
+    """None khi câu trả lời là "unknown" hoặc không có tài liệu (không có gì để kiểm tra)."""
+    if is_unknown(prediction) or not passages:
+        return None
+    judge = judge or get_judge()
+    r = judge.chat(FAITH_PROMPT.format(documents=format_documents(passages), prediction=prediction))
+    return r.text.strip().lower().startswith("yes")

@@ -1,0 +1,32 @@
+{
+  "name": "p3_noise_pos_start",
+  "config": {
+    "condition": "pos_start"
+  },
+  "summary": {
+    "squad": {
+      "n": 50,
+      "em": 0.8,
+      "f1": 0.8872,
+      "unknown": 0.04
+    },
+    "all": {
+      "n": 150,
+      "em": 0.5,
+      "f1": 0.6048,
+      "unknown": 0.2067
+    },
+    "hotpotqa": {
+      "n": 50,
+      "em": 0.52,
+      "f1": 0.6411,
+      "unknown": 0.12
+    },
+    "musique": {
+      "n": 50,
+      "em": 0.18,
+      "f1": 0.2862,
+      "unknown": 0.46
+    }
+  }
+}

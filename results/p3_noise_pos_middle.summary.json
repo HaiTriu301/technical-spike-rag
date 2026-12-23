@@ -1,0 +1,32 @@
+{
+  "name": "p3_noise_pos_middle",
+  "config": {
+    "condition": "pos_middle"
+  },
+  "summary": {
+    "squad": {
+      "n": 50,
+      "em": 0.7,
+      "f1": 0.752,
+      "unknown": 0.08
+    },
+    "all": {
+      "n": 150,
+      "em": 0.4467,
+      "f1": 0.5454,
+      "unknown": 0.1733
+    },
+    "hotpotqa": {
+      "n": 50,
+      "em": 0.44,
+      "f1": 0.5702,
+      "unknown": 0.12
+    },
+    "musique": {
+      "n": 50,
+      "em": 0.2,
+      "f1": 0.3139,
+      "unknown": 0.32
+    }
+  }
+}

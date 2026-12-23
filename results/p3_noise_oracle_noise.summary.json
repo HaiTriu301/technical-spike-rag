@@ -1,0 +1,32 @@
+{
+  "name": "p3_noise_oracle_noise",
+  "config": {
+    "condition": "oracle_noise"
+  },
+  "summary": {
+    "squad": {
+      "n": 50,
+      "em": 0.76,
+      "f1": 0.84,
+      "unknown": 0.06
+    },
+    "all": {
+      "n": 150,
+      "em": 0.4733,
+      "f1": 0.5561,
+      "unknown": 0.24
+    },
+    "hotpotqa": {
+      "n": 50,
+      "em": 0.4,
+      "f1": 0.5036,
+      "unknown": 0.22
+    },
+    "musique": {
+      "n": 50,
+      "em": 0.26,
+      "f1": 0.3247,
+      "unknown": 0.44
+    }
+  }
+}
